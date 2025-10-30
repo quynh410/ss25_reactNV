@@ -1,98 +1,129 @@
-import { Image } from 'expo-image';
-import { Platform, StyleSheet } from 'react-native';
+import React from "react";
+import { ScrollView } from "react-native";
+import {
+  Box,
+  VStack,
+  HStack,
+  Text,
+  Input,
+  InputField,
+  Icon,
+  Button,
+} from "@gluestack-ui/themed";
+import { Search } from "lucide-react-native";
 
-import { HelloWave } from '@/components/hello-wave';
-import ParallaxScrollView from '@/components/parallax-scroll-view';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { Link } from 'expo-router';
-
-export default function HomeScreen() {
+export default function ExploreScreen() {
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12',
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <Link href="/modal">
-          <Link.Trigger>
-            <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-          </Link.Trigger>
-          <Link.Preview />
-          <Link.Menu>
-            <Link.MenuAction title="Action" icon="cube" onPress={() => alert('Action pressed')} />
-            <Link.MenuAction
-              title="Share"
-              icon="square.and.arrow.up"
-              onPress={() => alert('Share pressed')}
-            />
-            <Link.Menu title="More" icon="ellipsis">
-              <Link.MenuAction
-                title="Delete"
-                icon="trash"
-                destructive
-                onPress={() => alert('Delete pressed')}
-              />
-            </Link.Menu>
-          </Link.Menu>
-        </Link>
+    <ScrollView style={{ flex: 1, backgroundColor: "#f2f2f2" }}>
+      {/* Thanh tìm kiếm */}
+      <Box bg="#00ADEF" px="$3" py="$3">
+        <Input bg="white" borderRadius="$lg">
+          <Icon as={Search} color="#999" ml="$2" />
+          <InputField placeholder="Tìm kiếm" />
+        </Input>
+      </Box>
 
-        <ThemedText>
-          {`Tap the Explore tab to learn more about what's included in this starter app.`}
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          {`When you're ready, run `}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+      {/* Tiện ích */}
+      <Box bg="white" mt="$3" borderRadius="$xl" mx="$2" p="$4">
+        <Text fontWeight="$bold" mb="$3">
+          Tiện ích cho bạn
+        </Text>
+        <HStack flexWrap="wrap" justifyContent="space-between">
+          {[
+            "Shop",
+            "Home & Car",
+            "Sticker",
+            "eGov",
+            "ZaloPay",
+            "Nạp tiền ĐT",
+            "Hóa đơn",
+            "Fiza",
+          ].map((item, i) => (
+            <VStack key={i} alignItems="center" w="22%" mb="$4">
+              <Box
+                h={50}
+                w={50}
+                borderRadius="$full"
+                bg="#EAF7FF"
+                alignItems="center"
+                justifyContent="center"
+              >
+                <Text color="#00ADEF" fontWeight="$bold">
+                  {item[0]}
+                </Text>
+              </Box>
+              <Text fontSize={12} mt="$1" textAlign="center">
+                {item}
+              </Text>
+            </VStack>
+          ))}
+        </HStack>
+      </Box>
+
+      {/* Dò vé số */}
+      <Box bg="white" mt="$3" borderRadius="$xl" mx="$2" p="$4">
+        <HStack justifyContent="space-between" alignItems="center">
+          <Text fontWeight="$bold">Dò vé số · Miền Nam</Text>
+          <Text color="#FF6B00" fontSize="$sm">
+            🔥 Hôm nay
+          </Text>
+        </HStack>
+
+        <VStack mt="$3" space="md">
+          {[
+            { name: "Đà Lạt", code: "440765" },
+            { name: "Tiền Giang", code: "864379" },
+            { name: "Kiên Giang", code: "556519" },
+          ].map((item, i) => (
+            <HStack
+              key={i}
+              justifyContent="space-between"
+              borderBottomWidth={i < 2 ? 1 : 0}
+              borderColor="#eee"
+              py="$2"
+            >
+              <Text>{item.name}</Text>
+              <Text color="#FF6B00" fontWeight="$bold">
+                {item.code}
+              </Text>
+            </HStack>
+          ))}
+        </VStack>
+
+        <Button mt="$3" bg="#FFE6CC" borderRadius="$lg">
+          <Text color="#FF6B00" fontWeight="$bold">
+            Dò kết quả xổ số hàng ngày · Dò ngay
+          </Text>
+        </Button>
+      </Box>
+
+      {/* Món ngon gần bạn */}
+      <Box bg="white" mt="$3" borderRadius="$xl" mx="$2" p="$4" mb="$4">
+        <Text fontWeight="$bold" mb="$2">
+          Món ngon gần bạn trên Zalo Connect
+        </Text>
+        <HStack justifyContent="space-between" mt="$2">
+          {["Gần bạn", "Thực phẩm", "Đồ ăn vặt", "Đồ uống"].map((item, i) => (
+            <VStack key={i} alignItems="center">
+              <Box
+                h={50}
+                w={50}
+                borderRadius="$full"
+                bg="#EAF7FF"
+                alignItems="center"
+                justifyContent="center"
+              >
+                <Text color="#00ADEF" fontWeight="$bold">
+                  {item[0]}
+                </Text>
+              </Box>
+              <Text fontSize={12} mt="$1" textAlign="center">
+                {item}
+              </Text>
+            </VStack>
+          ))}
+        </HStack>
+      </Box>
+    </ScrollView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
